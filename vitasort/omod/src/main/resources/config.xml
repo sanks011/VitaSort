@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    This Source Code Form is subject to the terms of the Mozilla Public License,
+    v. 2.0. If a copy of the MPL was not distributed with this file, You can
+    obtain one at http://mozilla.org/MPL/2.0/. OpenMRS is also distributed under
+    the terms of the Healthcare Disclaimer located at http://openmrs.org/license.
+
+    Copyright (C) OpenMRS Inc. OpenMRS is a registered trademark and the OpenMRS
+    graphic logo is a trademark of OpenMRS Inc.
+
+-->
+<!--
+    VitaSort OpenMRS Module Descriptor
+    ===================================
+    This file is read by OpenMRS on module load. It declares the module's
+    identity, dependencies, and global properties.
+
+    Modelled after openmrs-module-queue/omod/src/main/resources/config.xml
+    (https://github.com/openmrs/openmrs-module-queue/blob/main/omod/src/main/resources/config.xml)
+-->
+<module configVersion="1.6">
+
+    <!-- Module identity -->
+    <id>vitasort</id>
+    <name>VitaSort</name>
+    <version>1.0.0-SNAPSHOT</version>
+    <package>org.openmrs.module.vitasort</package>
+    <author>Sankalpa Sarkar</author>
+    <description>
+        Automatic vital-sign-based patient queue prioritisation using the NEWS2
+        (National Early Warning Score 2) clinical algorithm. Implements the
+        SortWeightGenerator extension point from openmrs-module-queue, sorting
+        patients by clinical deterioration risk rather than arrival order or
+        static priority labels. 100% offline — no external API calls.
+    </description>
+
+    <activator>org.openmrs.module.vitasort.VitaSortActivator</activator>
+
+    <!-- Must match the platform version running on your OpenMRS Docker instance -->
+    <require_version>2.3.0</require_version>
+
+    <require_modules>
+        <!--
+            The queue module provides the SortWeightGenerator interface.
+            Module id confirmed from queue module's own config.xml:
+            https://github.com/openmrs/openmrs-module-queue/blob/main/omod/src/main/resources/config.xml
+            The id there is "${project.parent.artifactId}" which resolves to "queue".
+        -->
+        <require_module version="3.0.0">org.openmrs.module.queue</require_module>
+    </require_modules>
+
+    <!--
+        Spring context configuration: tell OpenMRS to component-scan our package
+        so that @Component("vitaSortWeightGenerator") is picked up and registered
+        as a Spring bean.
+    -->
+    <spring:beans xmlns:spring="http://www.springframework.org/schema/beans"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://www.springframework.org/schema/beans
+                      http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+        <!--
+            Component scan registers VitaSortWeightGenerator as bean name
+            "vitaSortWeightGenerator" (from the @Component annotation).
+            The queue module looks up the bean by name via the
+            queue.sortWeightGenerator global property.
+        -->
+        <spring:bean id="vitaSortComponentScan"
+                     class="org.springframework.context.annotation.ClassPathBeanDefinitionScanner">
+        </spring:bean>
+
+    </spring:beans>
+
+    <!--
+        Alternatively, if Spring component-scan via config.xml is problematic,
+        we can explicitly declare the bean here:
+    -->
+
+    <!--
+        Global property documentation.
+        Note: the actual queue.sortWeightGenerator property is owned by the
+        queue module. We document it here so admins know to set it to activate us.
+    -->
+    <!--
+    To activate VitaSort after installing this module:
+    1. Go to: OpenMRS Admin → Manage Global Properties
+    2. Set: queue.sortWeightGenerator = vitaSortWeightGenerator
+    3. Restart the backend if needed.
+    -->
+
+</module>

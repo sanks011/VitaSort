@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    This Source Code Form is subject to the terms of the Mozilla Public License,
+    v. 2.0. If a copy of the MPL was not distributed with this file, You can
+    obtain one at http://mozilla.org/MPL/2.0/. OpenMRS is also distributed under
+    the terms of the Healthcare Disclaimer located at http://openmrs.org/license.
+
+    Copyright (C) OpenMRS Inc. OpenMRS is a registered trademark and the OpenMRS
+    graphic logo is a trademark of OpenMRS Inc.
+
+-->
+<!--
+    Spring application context for the VitaSort OpenMRS module.
+    OpenMRS loads this file automatically because it's named
+    moduleApplicationContext.xml and placed in the omod resources root.
+
+    This declares VitaSortWeightGenerator as a named Spring bean so the
+    queue module can look it up via the queue.sortWeightGenerator global property.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+               http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+               http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!--
+        Explicit bean declaration for VitaSortWeightGenerator.
+        Bean name "vitaSortWeightGenerator" must exactly match what is set in
+        the global property: queue.sortWeightGenerator = vitaSortWeightGenerator
+    -->
+    <bean id="vitaSortWeightGenerator"
+          class="org.openmrs.module.vitasort.VitaSortWeightGenerator"/>
+
+</beans>

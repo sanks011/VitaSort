@@ -1,0 +1,34 @@
+# Maven Build Artifacts
+**/target/
+*.releaseBackup
+pom.xml.releaseBackup
+pom.xml.tag
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDEs and Editors
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.metadata/
+.recommenders/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vscode/
+
+# Local Maven & ZIPs
+maven/
+apache-maven-bin.zip
+
+# OS Files
+.DS_Store
+Thumbs.db
